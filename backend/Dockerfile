@@ -5,12 +5,14 @@ FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-# Install system dependencies including Tesseract OCR engine
+# Install system dependencies including Tesseract OCR engine, pkg-config, and C build headers
 RUN apt-get update && apt-get install -y --no-install-recommends \
     tesseract-ocr \
     tesseract-ocr-eng \
     libgl1 \
     libglib2.0-0 \
+    pkg-config \
+    default-libmysqlclient-dev \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
 
