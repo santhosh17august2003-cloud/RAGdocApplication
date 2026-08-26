@@ -1,0 +1,16 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+.venv/
+db.sqlite3
+media/
+tesseract_bin/
+.env
+*.log
+.git
+.gitignore

@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: rag-backend
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: rag-db
+          property: connectionString
+
+databases:
+  - name: rag-db
+    plan: free
+    databaseName: rag_db
+    user: rag_user
